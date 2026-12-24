@@ -8,7 +8,7 @@
 Built with plain HTML, CSS, and JavaScript. No backend. No build step.
 
 [![Static Site](https://img.shields.io/badge/Static-HTML%2FCSS%2FJS-2563EB?style=flat-square)](#)
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://aira-ten-flax.vercel.app/)
+[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://aira-voice.vercel.app/)
 [![No Build Step](https://img.shields.io/badge/Build%20step-none-0D9468?style=flat-square)](#)
 
 [**Live Site**](https://aira-ten-flax.vercel.app/) · [**The App**](https://voice-rag-pipeline.onrender.com/)
