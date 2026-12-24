@@ -6,14 +6,15 @@
     <title>aira — Ask it out loud. Get an answer it can prove.</title>
     <meta name="description" content="aira listens, retrieves the exact passages behind its answer, and shows you where they came from. Voice-native retrieval-augmented intelligence for Indic languages.">
 
-    <link rel="icon" href="/favicon/favicon-adaptive.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon/favicon.ico" sizes="any">
-    <link rel="icon" href="/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
-    <link rel="icon" href="/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+    <link rel="icon" href="favicon/favicon-adaptive.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon/favicon.ico" sizes="any">
+    <link rel="icon" href="favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="icon" href="favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;650&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,130 +30,206 @@
                 <circle cx="35.50" cy="24.89" r="12.5"></circle>
                 <circle cx="64.50" cy="24.89" r="12.5"></circle>
             </svg>
-            <span class="brand-word mono">aira</span>
+            <span class="brand-word">aira</span>
         </a>
-        <nav class="site-nav">
-            <a class="nav-link mono" href="#how-it-works">How it works</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="#inside-the-app">Inside the app</a>
+            <a class="nav-link" href="#pipeline">Pipeline</a>
             <a class="btn-primary btn-small" href="https://voice-rag-pipeline.onrender.com/" target="_blank" rel="noopener">Launch aira</a>
         </nav>
     </header>
 
     <main id="top">
 
-        <!-- ============ HERO ============ -->
         <section class="hero">
-            <div class="hero-inner">
+            <div class="container hero-inner">
                 <div class="hero-copy">
-                    <div class="eyebrow">
-                        <span class="eyebrow-line"></span>
-                        <span class="eyebrow-text mono">INDIC VOICE INTELLIGENCE</span>
-                    </div>
-                    <h1 class="hero-h1">Ask it out loud.<br>Get an answer it can prove.</h1>
-                    <p class="hero-sub">aira listens, searches a real knowledge base for the passages behind its answer, and shows you exactly where they came from — grounded and cited, never guessed.</p>
+                    <h1 class="hero-h1">Ask it out loud. Get an answer it can prove.</h1>
+                    <p class="hero-sub">aira listens in Indic languages, searches a vector index for the passages behind its answer, and shows you where every claim came from.</p>
                     <div class="hero-ctas">
-                        <a class="btn-primary" href="https://voice-rag-pipeline.onrender.com/" target="_blank" rel="noopener">Launch aira <span class="btn-arrow">→</span></a>
-                        <a class="btn-secondary mono" href="#how-it-works">See how it works</a>
-                    </div>
-                    <div class="hero-credibility mono">
-                        <span class="cred-label">BUILT ON</span>
-                        <span class="cred-dot">·</span>FAISS<span class="cred-dot">·</span>Sarvam AI Saaras STT<span class="cred-dot">·</span>FastAPI
-                    </div>
-                </div>
-
-                <div class="hero-demo" aria-hidden="true">
-                    <div class="demo-card">
-                        <div class="demo-topline">
-                            <span id="demoDot" class="demo-dot"></span>
-                            <span id="demoStatus" class="mono">idle</span>
-                        </div>
-
-                        <div class="demo-orb-wrap" id="demoOrbWrap">
-                            <div class="demo-aura"></div>
-                            <svg class="demo-hex-svg" viewBox="0 0 100 100">
-                                <polygon id="demoHexPoly" class="demo-hex-polygon" points="60.39,44.00 60.39,56.00 50.00,62.00 39.61,56.00 39.61,44.00 50.00,38.00"></polygon>
-                                <circle class="demo-hex-dot" cx="80.00" cy="50.00" r="10.5"></circle>
-                                <circle class="demo-hex-dot" cx="65.00" cy="75.98" r="10.5"></circle>
-                                <circle class="demo-hex-dot" cx="35.00" cy="75.98" r="10.5"></circle>
-                                <circle class="demo-hex-dot" cx="20.00" cy="50.00" r="10.5"></circle>
-                                <circle class="demo-hex-dot" cx="35.00" cy="24.02" r="10.5"></circle>
-                                <circle class="demo-hex-dot" cx="65.00" cy="24.02" r="10.5"></circle>
+                        <a class="btn-primary" href="https://voice-rag-pipeline.onrender.com/" target="_blank" rel="noopener">
+                            Launch aira
+                            <svg class="btn-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                            <div id="demoBars" class="demo-bars">
-                                <div class="demo-bar"></div>
-                                <div class="demo-bar"></div>
-                                <div class="demo-bar"></div>
-                                <div class="demo-bar"></div>
-                            </div>
-                        </div>
-
-                        <div class="demo-section-label mono">Transcript</div>
-                        <div id="demoTranscript" class="demo-transcript"><span class="placeholder">·</span></div>
-
-                        <div class="demo-answer-kicker mono">Response</div>
-                        <div id="demoAnswer" class="demo-answer"></div>
-
-                        <div id="demoMeta" class="demo-meta"></div>
-                        <div id="demoSources" class="demo-sources"></div>
+                        </a>
+                        <a class="btn-secondary" href="#inside-the-app">See the live app</a>
                     </div>
+                    <p class="hero-stack">Built with FAISS, Sarvam AI Saaras STT, and FastAPI.</p>
                 </div>
+
+                <figure class="sample-panel" aria-label="Simulated sample interaction from aira">
+                    <div class="sample-header">
+                        <div class="sample-status-group" aria-live="polite">
+                            <span id="demoDot" class="sample-dot" aria-hidden="true"></span>
+                            <span id="demoStatus" class="sample-status">Idle</span>
+                        </div>
+                        <button id="demoReplay" class="sample-replay" type="button" aria-label="Replay sample exchange">
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M13 8a5 5 0 1 1-1.46-3.54L13 6m0-3.5V6H9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Replay
+                        </button>
+                    </div>
+
+                    <div class="sample-orb-wrap" id="demoOrbWrap" aria-hidden="true">
+                        <svg class="sample-hex-svg" viewBox="0 0 100 100">
+                            <polygon class="sample-hex-polygon" points="60.39,44.00 60.39,56.00 50.00,62.00 39.61,56.00 39.61,44.00 50.00,38.00"></polygon>
+                            <circle class="sample-hex-dot" cx="80.00" cy="50.00" r="10.5"></circle>
+                            <circle class="sample-hex-dot" cx="65.00" cy="75.98" r="10.5"></circle>
+                            <circle class="sample-hex-dot" cx="35.00" cy="75.98" r="10.5"></circle>
+                            <circle class="sample-hex-dot" cx="20.00" cy="50.00" r="10.5"></circle>
+                            <circle class="sample-hex-dot" cx="35.00" cy="24.02" r="10.5"></circle>
+                            <circle class="sample-hex-dot" cx="65.00" cy="24.02" r="10.5"></circle>
+                        </svg>
+                        <div class="sample-bars">
+                            <div class="sample-bar"></div>
+                            <div class="sample-bar"></div>
+                            <div class="sample-bar"></div>
+                            <div class="sample-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="sample-block">
+                        <div class="sample-label">Transcript</div>
+                        <div id="demoTranscript" class="sample-transcript"><span class="placeholder">Waiting for speech…</span></div>
+                    </div>
+
+                    <div class="sample-block sample-answer-block">
+                        <div class="sample-label">Response</div>
+                        <div id="demoAnswer" class="sample-answer"></div>
+                    </div>
+
+                    <div class="sample-footer">
+                        <div id="demoMeta" class="sample-meta"></div>
+                        <ul id="demoSources" class="sample-sources" aria-label="Retrieved sources"></ul>
+                    </div>
+                </figure>
             </div>
         </section>
 
-        <!-- ============ HOW IT WORKS ============ -->
-        <section class="how" id="how-it-works">
-            <div class="how-head">
-                <div class="eyebrow">
-                    <span class="eyebrow-line"></span>
-                    <span class="eyebrow-text mono">HOW IT WORKS</span>
+        <section class="app-showcase" id="inside-the-app">
+            <div class="container showcase-inner">
+                <div class="showcase-copy">
+                    <h2 class="section-h2">One screen. Speak, inspect, verify.</h2>
+                    <p class="showcase-lead">The live app strips away chat threads and menus so every spoken query lands beside its timing breakdown and retrieved sources.</p>
+                    <dl class="showcase-facts">
+                        <div class="fact-row">
+                            <dt>Voice capture</dt>
+                            <dd>Tap the orb once and pause when you finish. aira submits automatically with no extra click.</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Per-stage timing</dt>
+                            <dd>See separate latency readouts for STT, Retrieval, LLM, and Total on every turn.</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt>Grounded reply</dt>
+                            <dd>The response panel pairs the generated answer with the passages it came from.</dd>
+                        </div>
+                    </dl>
                 </div>
-                <h2 class="how-h2">From voice to grounded answer, in four steps.</h2>
+
+                <figure class="app-frame">
+                    <div class="app-frame-bar" aria-hidden="true">
+                        <span class="app-frame-url">voice-rag-pipeline.onrender.com</span>
+                    </div>
+                    <img
+                        src="docs/assets/app-preview.png"
+                        width="1004"
+                        height="914"
+                        alt="Screenshot of the live aira web application showing the hexagonal voice orb, tap the orb to speak prompt, transcript area, STT, Retrieval, LLM, and Total timing row, and the response panel."
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </figure>
             </div>
+        </section>
 
-            <div class="how-grid">
-                <div class="how-card">
-                    <div class="how-num mono">01</div>
-                    <h3 class="how-title">Speak</h3>
-                    <p class="how-desc">Press the orb and ask your question out loud — no typing, no menus.</p>
+        <section class="pipeline" id="pipeline">
+            <div class="container">
+                <div class="pipeline-head">
+                    <h2 class="section-h2">From voice to grounded answer.</h2>
+                    <p class="pipeline-lead">Four sequential stages run on every question, keeping transcription, retrieval, and generation visible.</p>
                 </div>
-                <div class="how-card">
-                    <div class="how-num mono">02</div>
-                    <h3 class="how-title">Transcribe</h3>
-                    <p class="how-desc">Sarvam AI's Saaras model turns your speech into text in real time.</p>
-                </div>
-                <div class="how-card">
-                    <div class="how-num mono">03</div>
-                    <h3 class="how-title">Retrieve</h3>
-                    <p class="how-desc">FAISS searches a dense vector index for the passages that actually answer it.</p>
-                </div>
-                <div class="how-card">
-                    <div class="how-num mono">04</div>
-                    <h3 class="how-title">Answer</h3>
-                    <p class="how-desc">A grounded response comes back with the exact sources it was built from.</p>
-                </div>
-            </div>        </section>
 
-        <!-- ============ FINAL CTA ============ -->
-        <section class="final-cta">
-            <h2 class="final-h2">Answers you can check, every time.</h2>
-            <a class="btn-primary btn-large" href="https://voice-rag-pipeline.onrender.com/" target="_blank" rel="noopener">Launch aira <span class="btn-arrow">→</span></a>
+                <ol class="pipeline-track">
+                    <li class="pipeline-step">
+                        <div class="step-head">
+                            <h3 class="step-title">Speak</h3>
+                            <svg class="step-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10m0 0L9.5 4.5M13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <p class="step-desc">Press the orb and ask your question out loud. No typing and no menus.</p>
+                        <span class="step-io">Input: Voice audio</span>
+                    </li>
+                    <li class="pipeline-step">
+                        <div class="step-head">
+                            <h3 class="step-title">Transcribe</h3>
+                            <svg class="step-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10m0 0L9.5 4.5M13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <p class="step-desc">Sarvam AI's Saaras model converts spoken Indic audio into text in real time.</p>
+                        <span class="step-io">Output: Transcript</span>
+                    </li>
+                    <li class="pipeline-step">
+                        <div class="step-head">
+                            <h3 class="step-title">Retrieve</h3>
+                            <svg class="step-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10m0 0L9.5 4.5M13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <p class="step-desc">FAISS searches a dense vector index for passages that directly address the transcript.</p>
+                        <span class="step-io">Output: Matched passages</span>
+                    </li>
+                    <li class="pipeline-step">
+                        <div class="step-head">
+                            <h3 class="step-title">Answer</h3>
+                        </div>
+                        <p class="step-desc">A grounded reply returns alongside the exact sources used to build it.</p>
+                        <span class="step-io">Output: Cited answer</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="launch-band">
+            <div class="container launch-inner">
+                <div class="launch-copy">
+                    <h2 class="launch-h2">Try aira with your own voice.</h2>
+                    <p class="launch-note">Hosted on Render's free tier, so the first visit after idle takes about 20 seconds to wake up.</p>
+                </div>
+                <a class="btn-primary btn-large" href="https://voice-rag-pipeline.onrender.com/" target="_blank" rel="noopener">
+                    Launch aira
+                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
         </section>
 
     </main>
 
     <footer class="site-footer">
-        <div class="brand foot-brand">
-            <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
-                <polygon points="60.39,44.00 60.39,56.00 50.00,62.00 39.61,56.00 39.61,44.00 50.00,38.00"></polygon>
-                <circle cx="79.00" cy="50.00" r="12.5"></circle>
-                <circle cx="64.50" cy="75.11" r="12.5"></circle>
-                <circle cx="35.50" cy="75.11" r="12.5"></circle>
-                <circle cx="21.00" cy="50.00" r="12.5"></circle>
-                <circle cx="35.50" cy="24.89" r="12.5"></circle>
-                <circle cx="64.50" cy="24.89" r="12.5"></circle>
-            </svg>
-            <span class="brand-word mono">aira</span>
+        <div class="container footer-inner">
+            <a class="brand foot-brand" href="#top" aria-label="Back to top">
+                <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+                    <polygon points="60.39,44.00 60.39,56.00 50.00,62.00 39.61,56.00 39.61,44.00 50.00,38.00"></polygon>
+                    <circle cx="79.00" cy="50.00" r="12.5"></circle>
+                    <circle cx="64.50" cy="75.11" r="12.5"></circle>
+                    <circle cx="35.50" cy="75.11" r="12.5"></circle>
+                    <circle cx="21.00" cy="50.00" r="12.5"></circle>
+                    <circle cx="35.50" cy="24.89" r="12.5"></circle>
+                    <circle cx="64.50" cy="24.89" r="12.5"></circle>
+                </svg>
+                <span class="brand-word">aira</span>
+            </a>
+            <div class="foot-meta">
+                <span>Aira retrieval experience</span>
+                <a class="foot-link" href="https://voice-rag-pipeline.onrender.com/" target="_blank" rel="noopener">voice-rag-pipeline.onrender.com</a>
+            </div>
         </div>
-        <div class="foot-line mono">AIRA • RETRIEVAL EXPERIENCE</div>
     </footer>
 
     <script src="app.js"></script>

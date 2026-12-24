@@ -19,7 +19,7 @@ if (siteHeader) {
     applyScrollState();
 }
 
-/* ---------- orchestrated hero demo loop ---------- */
+/* ---------- sample voice exchange ---------- */
 const demoOrbWrap = document.getElementById('demoOrbWrap');
 const demoDot = document.getElementById('demoDot');
 const demoStatus = document.getElementById('demoStatus');
@@ -27,128 +27,166 @@ const demoTranscript = document.getElementById('demoTranscript');
 const demoAnswer = document.getElementById('demoAnswer');
 const demoMeta = document.getElementById('demoMeta');
 const demoSources = document.getElementById('demoSources');
+const demoReplay = document.getElementById('demoReplay');
 
 const DEMO_QUERY = 'What is RAG?';
-const DEMO_ANSWER = 'Retrieval-Augmented Generation combines search with a language model — it retrieves verified passages, then grounds its answer in exactly what it found.';
+const DEMO_ANSWER = 'Retrieval-Augmented Generation combines search with a language model. It retrieves verified passages, then grounds its answer in what it found.';
 const DEMO_SOURCES = ['FAISS Vector Index', 'MSMARCO-XI Dataset'];
-const SKELETON_HTML = '<span class="demo-skel-line" style="width:100%"></span><span class="demo-skel-line" style="width:91%"></span><span class="demo-skel-line" style="width:74%"></span>';
+const STATUS_LABELS = {
+    idle: 'Idle',
+    listening: 'Listening',
+    retrieving: 'Retrieving',
+    complete: 'Complete',
+};
+const SKELETON_HTML =
+    '<span class="sample-skel-line" style="width:100%"></span>' +
+    '<span class="sample-skel-line" style="width:92%"></span>' +
+    '<span class="sample-skel-line" style="width:72%"></span>';
+const SOURCE_ICON_SVG =
+    '<svg class="sample-source-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<path d="M4 2.5h5.5L12.5 5.5v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>' +
+    '<path d="M9.5 2.5v3h3M5.5 8.5h5M5.5 11h3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
+    '</svg>';
 
-function setDemoState(s) {
-    demoDot.className = 'demo-dot ' + s;
-    demoOrbWrap.classList.toggle('listening', s === 'listening');
-    demoStatus.textContent = s;
+let activeRunId = 0;
+
+function setDemoState(state) {
+    demoDot.className = 'sample-dot ' + state;
+    demoOrbWrap.classList.toggle('listening', state === 'listening');
+    demoStatus.textContent = STATUS_LABELS[state] || state;
 }
 
-function typeInto(el, text, speed = 34) {
-    return new Promise((resolve) => {
-        el.innerHTML = '';
-        let i = 0;
-        const tick = () => {
-            el.textContent = text.slice(0, i);
-            i++;
-            if (i <= text.length) setTimeout(tick, speed);
-            else resolve();
-        };
-        tick();
+function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isStale(runId) {
+    return runId !== activeRunId;
+}
+
+async function typeInto(el, text, speed, runId) {
+    el.textContent = '';
+    for (let i = 1; i <= text.length; i++) {
+        if (isStale(runId)) return false;
+        el.textContent = text.slice(0, i);
+        await wait(speed);
+    }
+    return !isStale(runId);
+}
+
+function renderCompleteMeta() {
+    demoMeta.innerHTML =
+        '<span class="sample-pill sample-pill-success">Grounded</span>' +
+        '<span class="sample-pill">178 ms total</span>';
+}
+
+function renderSources(animate) {
+    demoSources.innerHTML = '';
+    DEMO_SOURCES.forEach((sourceName, index) => {
+        const item = document.createElement('li');
+        item.className = animate ? 'sample-source-row' : 'sample-source-row show';
+        item.innerHTML = SOURCE_ICON_SVG;
+        const label = document.createElement('span');
+        label.textContent = sourceName;
+        item.appendChild(label);
+        demoSources.appendChild(item);
+        if (animate) {
+            setTimeout(() => item.classList.add('show'), 110 * index);
+        }
     });
 }
 
-function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
+function renderStaticComplete() {
+    setDemoState('complete');
+    demoTranscript.textContent = DEMO_QUERY;
+    demoAnswer.textContent = DEMO_ANSWER;
+    renderCompleteMeta();
+    renderSources(false);
+}
 
-async function runDemoLoop() {
-    // reset
+function resetDemoView() {
     setDemoState('idle');
-    demoTranscript.innerHTML = '<span class="placeholder">·</span>';
-    demoAnswer.innerHTML = '';
+    demoTranscript.innerHTML = '<span class="placeholder">Waiting for speech…</span>';
+    demoAnswer.textContent = '';
     demoMeta.innerHTML = '';
     demoSources.innerHTML = '';
+}
 
-    await wait(1400);
+async function runDemoLoop(runId, skipInitialIdle = false) {
+    let firstCycle = true;
+    while (!isStale(runId)) {
+        resetDemoView();
+        if (!skipInitialIdle || !firstCycle) {
+            await wait(1200);
+            if (isStale(runId)) return;
+        }
+        firstCycle = false;
 
-    // listening
-    setDemoState('listening');
-    await wait(1500);
+        setDemoState('listening');
+        await wait(1400);
+        if (isStale(runId)) return;
 
-    // retrieving
-    setDemoState('retrieving');
-    await wait(500);
+        setDemoState('retrieving');
+        const transcriptOk = await typeInto(demoTranscript, DEMO_QUERY, 36, runId);
+        if (!transcriptOk) return;
 
-    // transcript
-    await typeInto(demoTranscript, DEMO_QUERY);
+        demoAnswer.innerHTML = SKELETON_HTML;
+        await wait(480);
+        if (isStale(runId)) return;
 
-    // brief shimmer skeleton while the "answer" is being generated
-    demoAnswer.innerHTML = SKELETON_HTML;
-    await wait(420);
-    demoAnswer.innerHTML = '';
+        const answerOk = await typeInto(demoAnswer, DEMO_ANSWER, 14, runId);
+        if (!answerOk) return;
 
-    // answer
-    demoAnswer.style.opacity = '0';
-    await typeInto(demoAnswer, DEMO_ANSWER, 10);
-    demoAnswer.style.transition = 'opacity 300ms';
-    demoAnswer.style.opacity = '1';
+        setDemoState('complete');
+        renderCompleteMeta();
+        renderSources(true);
 
-    // meta
-    setDemoState('complete');
-    demoMeta.innerHTML = '<span class="demo-pill">Success</span><span class="demo-pill">178ms total</span>';
-
-    // sources
-    DEMO_SOURCES.forEach((s, i) => {
-        const row = document.createElement('div');
-        row.className = 'demo-source-row';
-        row.innerHTML = `<span class="demo-source-num mono">0${i + 1}</span><span>${s}</span>`;
-        demoSources.appendChild(row);
-        setTimeout(() => row.classList.add('show'), 120 * i);
-    });
-
-    await wait(3600);
-    await runDemoLoop();
+        await wait(3800);
+    }
 }
 
 if (demoOrbWrap) {
     if (reduceMotion) {
-        // show a single static "complete" frame instead of looping
-        setDemoState('complete');
-        demoTranscript.textContent = DEMO_QUERY;
-        demoAnswer.textContent = DEMO_ANSWER;
-        demoMeta.innerHTML = '<span class="demo-pill">Success</span><span class="demo-pill">178ms total</span>';
-        DEMO_SOURCES.forEach((s, i) => {
-            const row = document.createElement('div');
-            row.className = 'demo-source-row show';
-            row.innerHTML = `<span class="demo-source-num mono">0${i + 1}</span><span>${s}</span>`;
-            demoSources.appendChild(row);
-        });
+        renderStaticComplete();
     } else {
-        runDemoLoop();
+        activeRunId += 1;
+        runDemoLoop(activeRunId);
+    }
+
+    if (demoReplay) {
+        demoReplay.addEventListener('click', () => {
+            if (reduceMotion) {
+                renderStaticComplete();
+                return;
+            }
+            activeRunId += 1;
+            runDemoLoop(activeRunId, true);
+        });
     }
 }
 
-/* ---------- scroll reveal for how-it-works cards ---------- */
-/* Progressive enhancement: cards are visible by default in CSS. JS adds
-   'pre-reveal' synchronously (hiding them) only if it successfully runs,
-   then reveals on scroll — so a script failure or missing API never
-   leaves the content permanently invisible. */
-const howCards = document.querySelectorAll('.how-card');
-if (howCards.length) {
+/* ---------- progressive scroll reveal for pipeline stages ---------- */
+const pipelineSteps = document.querySelectorAll('.pipeline-step');
+if (pipelineSteps.length) {
     if (reduceMotion || !('IntersectionObserver' in window)) {
-        howCards.forEach((c) => c.classList.add('reveal'));
+        pipelineSteps.forEach((step) => step.classList.add('reveal'));
     } else {
-        howCards.forEach((c) => c.classList.add('pre-reveal'));
+        pipelineSteps.forEach((step) => step.classList.add('pre-reveal'));
         try {
-            const io = new IntersectionObserver((entries) => {
+            const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        const card = entry.target;
-                        const i = Array.from(howCards).indexOf(card);
-                        setTimeout(() => card.classList.add('reveal'), i * 90);
-                        io.unobserve(card);
+                        const step = entry.target;
+                        const index = Array.from(pipelineSteps).indexOf(step);
+                        setTimeout(() => step.classList.add('reveal'), index * 70);
+                        observer.unobserve(step);
                     }
                 });
             }, { threshold: 0.2 });
-            howCards.forEach((c) => io.observe(c));
-        } catch (e) {
-            howCards.forEach((c) => c.classList.add('reveal'));
+            pipelineSteps.forEach((step) => observer.observe(step));
+        } catch (err) {
+            pipelineSteps.forEach((step) => step.classList.add('reveal'));
         }
-        // hard fallback: if something stalls the observer, don't leave cards hidden forever
-        setTimeout(() => howCards.forEach((c) => c.classList.add('reveal')), 4000);
+        setTimeout(() => pipelineSteps.forEach((step) => step.classList.add('reveal')), 4000);
     }
 }
