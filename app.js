@@ -165,28 +165,28 @@ if (demoOrbWrap) {
     }
 }
 
-/* ---------- progressive scroll reveal for pipeline stages ---------- */
-const pipelineSteps = document.querySelectorAll('.pipeline-step');
-if (pipelineSteps.length) {
+/* ---------- progressive scroll reveal for technical ledger ---------- */
+const specRows = document.querySelectorAll('.spec-row');
+if (specRows.length) {
     if (reduceMotion || !('IntersectionObserver' in window)) {
-        pipelineSteps.forEach((step) => step.classList.add('reveal'));
+        specRows.forEach((row) => row.classList.add('reveal'));
     } else {
-        pipelineSteps.forEach((step) => step.classList.add('pre-reveal'));
+        specRows.forEach((row) => row.classList.add('pre-reveal'));
         try {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        const step = entry.target;
-                        const index = Array.from(pipelineSteps).indexOf(step);
-                        setTimeout(() => step.classList.add('reveal'), index * 70);
-                        observer.unobserve(step);
+                        const row = entry.target;
+                        const index = Array.from(specRows).indexOf(row);
+                        setTimeout(() => row.classList.add('reveal'), index * 70);
+                        observer.unobserve(row);
                     }
                 });
             }, { threshold: 0.2 });
-            pipelineSteps.forEach((step) => observer.observe(step));
+            specRows.forEach((row) => observer.observe(row));
         } catch (err) {
-            pipelineSteps.forEach((step) => step.classList.add('reveal'));
+            specRows.forEach((row) => row.classList.add('reveal'));
         }
-        setTimeout(() => pipelineSteps.forEach((step) => step.classList.add('reveal')), 4000);
+        setTimeout(() => specRows.forEach((row) => row.classList.add('reveal')), 4000);
     }
 }
