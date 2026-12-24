@@ -11,7 +11,7 @@ Built with plain HTML, CSS, and JavaScript. No backend. No build step.
 [![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://aira-voice.vercel.app/)
 [![No Build Step](https://img.shields.io/badge/Build%20step-none-0D9468?style=flat-square)](#)
 
-[**Live Site**](https://aira-ten-flax.vercel.app/) · [**The App**](https://voice-rag-pipeline.onrender.com/)
+[**Live Site**](https://aira-voice.vercel.app/) · [**The App**](https://voice-rag-pipeline.onrender.com/)
 
 </div>
 
@@ -86,7 +86,7 @@ If the app URL changes, update all four. `app.js` does not reference the URL.
 
 ## Links
 
-- Landing page: [aira-ten-flax.vercel.app](https://aira-ten-flax.vercel.app/)
+- Landing page: [aira-voice.vercel.app](https://aira-voice.vercel.app/)
 - Live app: [voice-rag-pipeline.onrender.com](https://voice-rag-pipeline.onrender.com/)
 
 <br/>
